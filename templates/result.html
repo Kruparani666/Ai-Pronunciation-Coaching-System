@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+{% block title %}Result · AI Pronunciation Coach{% endblock %}
+
+{% block content %}
+<section class="container">
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+      <div class="card shadow-lg border-0">
+        <div class="row g-0">
+          <div class="col-md-5">
+            <img
+              src="{{ url_for('static', filename='images/microphone.png') }}"
+              class="img-fluid h-100 rounded-start"
+              alt="Practice illustration"
+            />
+          </div>
+          <div class="col-md-7">
+            <div class="card-body">
+              <h3 class="fw-semibold">Practice snapshot</h3>
+              <p class="text-muted small">{{ practice.date.strftime('%b %d, %Y %H:%M') }}</p>
+              <h5 class="text-primary">{{ practice.score }}% score</h5>
+              <p>
+                Sentence: <strong>{{ practice.sentence }}</strong>
+              </p>
+              <p>Transcript: {{ practice.transcript }}</p>
+              <p class="mb-1 text-muted">Mispronounced words</p>
+              <p class="text-danger">{{ practice.mispronounced or 'None detected yet' }}</p>
+              <p class="mb-1 text-muted">Incorrect phonemes</p>
+              <p class="text-warning">{{ practice.incorrect_phonemes or 'None yet' }}</p>
+              <p class="mb-1 text-muted">Suggestions</p>
+              <p class="text-success">{{ practice.suggestions or 'Keep practicing for clearer vowels.' }}</p>
+              <hr />
+              <h6 class="mb-2">Pronunciation Mirror Mode</h6>
+              <div class="mb-2 small text-muted">Compare your pronunciation with a native rendition.</div>
+              <div class="mirror-block">
+                <div class="mb-2">
+                  <strong>User pronunciation</strong>
+                  {% if practice.user_audio_path %}
+                  <audio controls class="w-100 mb-2" src="{{ url_for('static', filename=practice.user_audio_path) }}"></audio>
+                  <div id="user-waveform" class="waveform"></div>
+                  {% else %}
+                  <p class="text-muted">No user audio available.</p>
+                  {% endif %}
+                </div>
+                <div class="mb-2">
+                  <strong>Native pronunciation</strong>
+                  {% if practice.native_audio_path %}
+                  <audio controls class="w-100 mb-2" src="{{ url_for('static', filename=practice.native_audio_path) }}"></audio>
+                  <div id="native-waveform" class="waveform"></div>
+                  {% else %}
+                  <p class="text-muted">No native audio available.</p>
+                  {% endif %}
+                </div>
+                <div class="d-flex gap-2 mt-2">
+                  <button id="play-user" class="btn btn-outline-primary btn-sm" {% if not practice.user_audio_path %}disabled{% endif %}>Play User</button>
+                  <button id="play-native" class="btn btn-outline-secondary btn-sm" {% if not practice.native_audio_path %}disabled{% endif %}>Play Native</button>
+                  <button id="play-both" class="btn btn-primary btn-sm" {% if not practice.user_audio_path or not practice.native_audio_path %}disabled{% endif %}>Play Both</button>
+                </div>
+              </div>
+              <a href="{{ url_for('practice') }}" class="btn btn-outline-primary mt-3">Record again</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://unpkg.com/wavesurfer.js@7/dist/wavesurfer.min.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const userAudio = "{{ url_for('static', filename=practice.user_audio_path) if practice.user_audio_path else '' }}";
+    const nativeAudio = "{{ url_for('static', filename=practice.native_audio_path) if practice.native_audio_path else '' }}";
+
+    let wsUser, wsNative;
+    if (userAudio) {
+      wsUser = WaveSurfer.create({ container: '#user-waveform', waveColor: '#4cc9f0', progressColor: '#4361ee', height: 80 });
+      wsUser.load(userAudio);
+    }
+    if (nativeAudio) {
+      wsNative = WaveSurfer.create({ container: '#native-waveform', waveColor: '#fca311', progressColor: '#e85d04', height: 80 });
+      wsNative.load(nativeAudio);
+    }
+
+    const playUser = document.getElementById('play-user');
+    const playNative = document.getElementById('play-native');
+    const playBoth = document.getElementById('play-both');
+
+    playUser?.addEventListener('click', () => wsUser && wsUser.playPause());
+    playNative?.addEventListener('click', () => wsNative && wsNative.playPause());
+    playBoth?.addEventListener('click', () => {
+      if (wsUser && wsNative) {
+        wsUser.seekTo(0); wsNative.seekTo(0);
+        wsUser.play(); wsNative.play();
+      }
+    });
+  });
+</script>
+{% endblock %}

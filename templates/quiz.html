@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+{% block title %}Quiz · AI Pronunciation Coach{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container">
+    <div class="row mb-4">
+      <div class="col-lg-8">
+        <p class="small text-uppercase text-muted">Pronunciation Quizzes</p>
+        <h2 class="fw-semibold">Which word has the correct pronunciation?</h2>
+        <p class="text-muted">Answer a mix of phoneme, stress, and listening questions, then get instant AI explanations.</p>
+      </div>
+      <div class="col-lg-4 text-lg-end">
+        <div class="score-meter justify-content-end">
+          <div class="progress-ring">
+            <svg width="90" height="90">
+              <circle class="progress-ring__circle" stroke="rgba(67, 97, 238, 0.2)" stroke-width="8" r="38" cx="45" cy="45" />
+              <circle
+                class="progress-ring__circle progress-ring__circle--fill"
+                id="quizProgressCircle"
+                stroke="#4cc9f0"
+                stroke-width="8"
+                r="38"
+                cx="45"
+                cy="45"
+              />
+            </svg>
+            <div class="progress-ring__value small">
+              <strong id="quizScoreValue">0</strong>
+              <span>/100</span>
+            </div>
+          </div>
+          <div>
+            <p class="score-label">Quiz readiness</p>
+            <p class="small text-muted">Complete the questions for an instant grade.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row quiz-grid">
+      <div class="col-lg-8">
+        <form id="quizForm" method="POST" action="{{ url_for('submit_quiz') }}">
+          {% for question in questions %}
+          <div class="quiz-card mb-3">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <div>
+                <span class="small text-muted">{{ question.type }}</span>
+                <p class="fw-semibold mb-0">Question {{ loop.index }}</p>
+              </div>
+              <span class="badge bg-light text-dark">#{{ question.id }}</span>
+            </div>
+            <h5 class="fw-semibold">{{ question.prompt }}</h5>
+            <div class="quiz-options">
+              {% for option in question.options %}
+              {% set oid = 'opt-' ~ question.id ~ '-' ~ loop.index %}
+              <div class="option">
+                <input type="radio" name="q{{ question.id }}" id="{{ oid }}" value="{{ option }}">
+                <label for="{{ oid }}">
+                  <span class="opt-index">{{ loop.index }}.</span> {{ option }}
+                </label>
+              </div>
+              {% endfor %}
+            </div>
+            <p class="small text-muted" id="feedback-{{ question.id }}"></p>
+          </div>
+          {% endfor %}
+          <button type="submit" id="submitQuiz" class="btn btn-primary w-100 mt-3">Submit Quiz</button>
+        </form>
+        <div id="quizResult" class="quiz-card mt-3">
+          <h4>Results</h4>
+          <p id="resultSummary" class="small text-muted mb-2">Submit your answers to see your pronunciation score.</p>
+          <ul id="resultDetails" class="list-group list-group-flush"></ul>
+        </div>
+      </div>
+      <div class="col-lg-4">
+        <div class="card-modern">
+          <h5>Study tips</h5>
+          <p class="text-muted">Focus on articulation, listen to the sample audio, and watch the waveform to keep your timing consistent.</p>
+          <ol class="text-muted">
+            <li>Channel the correct vowel length.</li>
+            <li>Highlight the stressed syllable with your breath.</li>
+            <li>Repeat the mispronounced words until they sound natural.</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  window.quizEndpoint = "{{ url_for('submit_quiz') }}";
+  window.quizQuestions = {{ questions | tojson }};
+</script>
+{% endblock %}

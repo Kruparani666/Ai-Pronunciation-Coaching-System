@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Admin Scores · AI Pronunciation Coach{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container">
+    <h3 class="mb-3">All Scores</h3>
+    <div class="card shadow-sm">
+      <div class="table-responsive">
+        <table class="table mb-0">
+          <thead class="table-dark">
+            <tr>
+              <th>ID</th>
+              <th>Username</th>
+              <th>Score</th>
+              <th>Date</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for s in scores %}
+            <tr>
+              <td>{{ s.id }}</td>
+              <td>{{ s.username }}</td>
+              <td>{{ s.score }}</td>
+              <td>{{ s.date }}</td>
+            </tr>
+            {% else %}
+            <tr><td colspan="4" class="text-center text-muted py-3">No scores found.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}Home · AI Pronunciation Coach{% endblock %}
+
+{% block content %}
+<section class="hero-section text-center">
+  <div class="container hero-container">
+    <div class="hero-content">
+      <p class="hero-pill">AI Pronunciation Coach</p>
+      <h1>Polish Your English with AI-Powered Speech Insights</h1>
+      <p class="subtitle">
+        Guided pronunciation drills, adaptive quizzes, and AI feedback help you master natural English intonation and clarity faster.
+      </p>
+      <div class="hero-buttons">
+        <a href="{{ url_for('practice') }}" class="btn btn-primary btn-hero">Start Practice</a>
+        <a href="{{ url_for('start_quiz') }}" class="btn btn-outline-light btn-hero ghost">Take Quiz</a>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <strong>{{ homepage_stats.practice }}</strong>
+          <span>Live drills</span>
+        </div>
+        <div>
+          <strong>{{ homepage_stats.quizzes }}</strong>
+          <span>Dynamic quizzes</span>
+        </div>
+        <div>
+          <strong>{{ homepage_stats.coaches }}</strong>
+          <span>AI allies</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-illustration">
+      <img
+        src="{{ url_for('static', filename='images/hero-visual.svg') }}"
+        alt="AI pronunciation dashboard"
+        class="img-fluid"
+      />
+    </div>
+  </div>
+</section>
+
+<section class="section feature-section">
+  <div class="container">
+    <div class="text-center mb-4">
+      <h2>Level Up Your Pronunciation Journey</h2>
+      <p class="section-desc">Everything you need to practice, receive AI feedback, and track your growth in one place.</p>
+    </div>
+    <div class="feature-cards">
+      <div class="feature-card prominent">
+        <div class="feature-icon"><i class="fa-solid fa-microphone-lines"></i></div>
+        <h5>Pronunciation Practice</h5>
+        <p>Record, replay, and refine with sentence banks built for rhythm, stress, and clarity.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fa-solid fa-robot"></i></div>
+        <h5>AI Feedback</h5>
+        <p>Instant phoneme-level tips, mispronunciation highlights, and actionable micro-coaching.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fa-solid fa-chart-line"></i></div>
+        <h5>Progress Dashboard</h5>
+        <p>Track scores, quiz streaks, and improvement trends with clean charts and milestones.</p>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

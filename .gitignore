@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+instance/
+.env
+venv/
+chromedriver-win64/
+*.log
+out/
+err/
+raw_report/

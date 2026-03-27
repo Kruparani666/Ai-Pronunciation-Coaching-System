@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Review · AI Pronunciation Coach{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container">
+    <h3 class="mb-3">User Feedback</h3>
+    <div class="card shadow-sm">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table mb-0">
+            <thead class="table-dark">
+              <tr>
+                <th>Name</th>
+                <th>Message</th>
+                <th>Rating</th>
+                <th>Date</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for f in feedback %}
+              <tr>
+                <td>{{ f.name }}</td>
+                <td>{{ f.message }}</td>
+                <td>{{ f.rating }}</td>
+                <td>{{ f.submitted_at if f.submitted_at else f.created_at }}</td>
+              </tr>
+              {% else %}
+              <tr>
+                <td colspan="4" class="text-center text-muted py-3">No feedback yet.</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

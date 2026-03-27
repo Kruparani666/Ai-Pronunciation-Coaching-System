@@ -1,0 +1,153 @@
+
+• Title
+  AI Powered Pronunciation Coach for Language Learners with Real-Time Feedback and Progress Analytics
+
+  Author Details
+  [Your Name], Department of Computer Science and Engineering (Artificial Intelligence), [Your University], [City, Country], Email: [youremail@example.com]
+
+  ———
+
+  ### Abstract
+
+  Accurate pronunciation is central to intelligible speech, yet non‑native learners often receive limited, delayed, or coarse feedback. This paper presents an
+  AI‑powered pronunciation coaching system implemented as a Flask‑based web application that provides real‑time, phoneme‑level feedback and longitudinal analytics. The
+  system records speech in the browser using the MediaRecorder API, preprocesses audio with FFmpeg, transcribes speech via the SpeechRecognition library, and optionally
+  performs phoneme alignment using the Montreal Forced Aligner (MFA). A custom scoring engine computes pronunciation accuracy and highlights phoneme errors, while a
+  “pronunciation mirror” compares learner audio with native text‑to‑speech (gTTS) references using WaveSurfer.js for dual waveform visualization. Adaptive quizzes,
+  leaderboards, and a Chart.js‑driven analytics dashboard support engagement and progress tracking. Experimental evaluation on representative practice utterances shows
+  interactive response times of 1–3 seconds and meaningful phoneme‑level feedback that improves learner awareness of vowel length and stress placement. The architecture
+  is modular, open‑source, and readily extensible to offline ASR/TTS, multilingual support, and accent‑aware feedback.
+
+  ### Keywords
+
+  Artificial Intelligence; Speech Recognition; Pronunciation Evaluation; Phoneme Alignment; Montreal Forced Aligner; FFmpeg; Flask; MediaRecorder; WaveSurfer.js;
+  Language Learning.
+
+  ———
+
+  ### 1. Introduction
+
+  Pronunciation proficiency is a critical dimension of communicative competence in second‑language acquisition. Learners struggle with phoneme articulation, stress
+  placement, and rhythm, which reduces intelligibility. Traditional instruction and language labs provide limited individualized, timely, and fine‑grained feedback.
+  Advances in automatic speech recognition (ASR), forced alignment, and lightweight web audio APIs enable scalable, real‑time computer‑assisted pronunciation training
+  (CAPT). This work presents a full‑stack AI pronunciation coach that delivers phoneme‑level feedback, mirror comparisons with native speech, adaptive assessment, and
+  progress analytics via a browser‑based interface.
+
+  ### 2. Literature Review
+
+  Early CAPT systems relied on spectrogram inspection and simple acoustic templates. Goodness‑of‑Pronunciation (GoP) metrics introduced phoneme‑level scoring using
+  acoustic likelihoods. Forced alignment tools such as HTK, Kaldi, and MFA improved time‑aligned phoneme boundaries. Commercial applications (e.g., Duolingo speaking
+  tasks, ELSA) offer feedback but are typically proprietary and opaque. Current research emphasizes immediate corrective feedback, visualization of prosody, and
+  adaptive practice tailored to learner weaknesses. Open, web‑native stacks that integrate ASR, alignment, and analytics remain relatively underexplored, especially
+  with transparent scoring and waveform comparison.
+
+  ### 3. Problem Statement
+
+  Existing pronunciation tools often provide coarse word‑level feedback, opaque scoring, and delayed responses. They may lack phoneme‑level diagnostics, mirror
+  comparison, adaptive difficulty, and longitudinal analytics. Proprietary systems limit extensibility and trust. There is a need for an open, modular, web‑native
+  system that delivers real‑time, interpretable pronunciation feedback with integrated assessment and analytics.
+
+  ### 4. Proposed System
+
+  We propose a Flask‑based web application that records speech in the browser, preprocesses audio with FFmpeg, performs ASR and optional MFA alignment, computes
+  phoneme‑level scores, and returns immediate feedback. A pronunciation mirror compares user audio with gTTS‑generated native audio via dual WaveSurfer.js waveforms.
+  Adaptive quizzes adjust difficulty based on recent accuracy, and leaderboards plus a Chart.js dashboard present progress and engagement metrics.
+
+  ### 5. System Architecture
+
+  - Frontend: HTML/CSS/Bootstrap; MediaRecorder API for capture; WaveSurfer.js for waveform rendering; Chart.js for analytics visualization; Fetch/AJAX for API calls.
+  - Backend: Flask (Python); FFmpeg/pydub for resampling (16 kHz, mono); SpeechRecognition for ASR; MFA (optional) for phoneme alignment; gTTS for native TTS; MySQL for
+    persistence.
+  - Data Flow: Record → upload blob → FFmpeg preprocess → ASR (+ optional MFA) → scoring/feedback → JSON to frontend → UI updates; audio stored in static/uploads.
+
+  ### 6. Methodology
+
+  1. Sentence selection (suggested/custom; adaptive for quizzes).
+  2. Browser recording (WebM/Opus).
+  3. Audio normalization/resampling with FFmpeg.
+  4. ASR transcription (SpeechRecognition/Google backend).
+  5. Optional MFA alignment to obtain phoneme time boundaries.
+  6. Phoneme extraction of target vs. hypothesis; compute phoneme match ratio and stress correctness.
+  7. Feedback generation: mispronounced phonemes/words, textual suggestions.
+  8. Pronunciation mirror: generate native TTS, load dual WaveSurfer waveforms, synchronized playback.
+  9. Adaptive quiz: difficulty from recent accuracy; randomized items/options; timer; post‑submit review.
+  10. Analytics: store attempts, compute weak/strong phonemes/topics, plot trends and predictions (Chart.js).
+
+  ### 7. Algorithms Used
+
+  - ASR: SpeechRecognition (Google backend) for transcript hypotheses.
+  - Alignment: MFA (GMM/HMM Viterbi) for phoneme‑time alignment (optional for stability).
+  - Scoring: Phoneme accuracy (A_p = \frac{\text{matches}}{|P_t|} \times 100); stress check; optional duration penalty; weighted sum clipped to [0,100].
+  - Adaptive Difficulty: last‑5 accuracy > 80% → Hard; < 40% → Easy; otherwise Medium.
+  - Prediction (lightweight): linear trend/average of recent accuracies.
+
+  ### 8. Implementation Details
+
+  - Stack: Python 3.x, Flask, SQLAlchemy, MySQL, FFmpeg, gTTS, SpeechRecognition; MFA guarded for platform compatibility.
+  - Key Endpoints: /upload_audio, /compare_pronunciation, /quiz/start_adv, /quiz/submit_adv, /leaderboard, /dashboard, /admin/feedback, /admin/scores.
+  - Data Models: Users; practice_sessions (score, transcript, mispronounced, incorrect_phonemes, suggestions, audio paths, timestamp); quiz_attempts; attempt_answers;
+    topic_stats; feedback; leaderboard views.
+  - Resilience: librosa removed from hot path; audio size capped; alignment optional.
+
+  ### 9. Experimental Results
+
+  On representative short utterances (3–7 words) in a local environment, end‑to‑end latency from recording stop to feedback is 1–3 seconds. Waveform rendering for ≤10 s
+  clips is <1 second. Phoneme‑level feedback correctly flags vowel length and stress issues when ASR confidence is adequate. The mirror mode enables perceptual
+  comparison, and adaptive quizzes increase difficulty after high accuracy sequences.
+
+  ### 10. Performance Evaluation
+
+  Metrics: phoneme accuracy, quiz accuracy, response latency, waveform render time, and engagement (streaks, points). Observations: low latency on local hardware;
+  accuracy sensitive to background noise and accent; scaling would require worker processes and caching; MFA alignment improves localization but is optional for
+  stability.
+
+  ### 11. User Interface Description
+
+  - Home: Overview and CTAs.
+  - Practice: Sentence display, record/stop/play, inline score ring, feedback list, link to detailed result.
+  - Result/Mirror: Dual waveforms (user vs. native TTS), audio controls for user/native/both, summary of score and phoneme errors.
+  - Quiz: Radio‑card options, timer, score ring; post‑submit per‑question correctness and explanations.
+  - Dashboard: Chart.js plots for practice/quiz trends; weak/strong topics; predicted next score.
+  - Leaderboard: Top users by score/accuracy/time.
+  - Admin: Tables for feedback and scores.
+
+  ### 12. Advantages
+
+  Immediate phoneme‑level feedback; mirror waveform comparison; adaptive assessment; transparent, modular, open‑source stack; engaging analytics and gamification; runs
+  entirely in the browser with no client install.
+
+  ### 13. Limitations
+
+  ASR accuracy degrades in noisy settings or with strong accents; MFA not enabled by default on all Python builds; gTTS requires network access; scalability not yet
+  optimized; primarily English‑focused; no dedicated denoising/VAD pipeline.
+
+  ### 14. Future Work
+
+  Add denoising and VAD; integrate offline ASR/TTS; support multiple target languages and lexicons; accent‑aware feedback; prosody/emotion analysis; conversational
+  practice mode; richer mastery models; PWA packaging; privacy and data‑retention controls.
+
+  ### 15. Conclusion
+
+  The presented system delivers real‑time, interpretable pronunciation feedback, mirror comparison, adaptive quizzes, and analytics through an accessible web interface.
+  Built on open tools (Flask, FFmpeg, MFA, WaveSurfer, Chart.js), it is responsive on commodity hardware and ready for extensions in robustness, personalization, and
+  language coverage.
+
+  ### 16. References
+
+  [1] M. McAuliffe et al., “Montreal Forced Aligner: Trainable Text–Speech Alignment Using Kaldi,” Proc. Interspeech, 2017.
+  [2] S. Witt and S. Young, “Phone-Level Pronunciation Scoring and Assessment for Interactive Language Learning,” Speech Communication, 2000.
+  [3] FFmpeg Project, “FFmpeg Documentation,” 2026.
+  [4] W3C, “MediaRecorder API Specification,” 2026.
+  [5] WaveSurfer.js, “WaveSurfer.js Documentation,” 2026.
+  [6] gTTS, “gTTS: Google Text-to-Speech,” 2026.
+  [7] P. Povey et al., “The Kaldi Speech Recognition Toolkit,” ASRU, 2011.
+  [8] Coqui TTS Team, “Coqui TTS Documentation,” 2026.
+  [9] Vosk ASR, “Vosk Offline Speech Recognition,” 2026.
+
+
+
+
+
+
+
+

@@ -1,0 +1,10 @@
+Flask>=2.2
+Flask-Bcrypt>=1.0
+Flask-SQLAlchemy>=3.0
+PyMySQL>=1.1
+SpeechRecognition>=3.8.1
+librosa>=0.9.2
+pydub>=0.25.1
+numpy>=1.26
+deepspeech>=0.9.3
+montreal-forced-aligner>=2.1.1

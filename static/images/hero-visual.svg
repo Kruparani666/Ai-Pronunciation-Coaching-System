@@ -1,0 +1,18 @@
+<svg width="480" height="320" viewBox="0 0 480 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="AI dashboard illustration">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4cc9f0" />
+      <stop offset="100%" stop-color="#4361ee" />
+    </linearGradient>
+  </defs>
+  <rect width="480" height="320" rx="30" fill="url(#bgGrad)" />
+  <rect x="40" y="60" width="120" height="30" rx="12" fill="rgba(255,255,255,0.7)" />
+  <rect x="180" y="60" width="200" height="30" rx="12" fill="rgba(255,255,255,0.5)" />
+  <rect x="40" y="110" width="320" height="150" rx="18" fill="rgba(255,255,255,0.9)" />
+  <circle cx="120" cy="220" r="42" fill="rgba(67,97,238,0.6)" />
+  <circle cx="260" cy="200" r="28" fill="rgba(76,201,240,0.8)" />
+  <rect x="360" y="180" width="60" height="80" rx="16" fill="#fff" opacity="0.4" />
+  <path d="M60 160 Q120 200 180 150 T300 180" stroke="#4361ee" stroke-width="8" fill="none" stroke-linecap="round" />
+  <circle cx="200" cy="190" r="8" fill="#4361ee" />
+  <circle cx="280" cy="170" r="6" fill="#4cc9f0" />
+</svg>

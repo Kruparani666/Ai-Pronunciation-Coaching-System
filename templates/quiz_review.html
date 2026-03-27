@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Quiz Review · AI Pronunciation Coach{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container">
+    <h3 class="mb-3">Quiz Review</h3>
+    <p class="text-muted">Score: {{ attempt.score }}/{{ attempt.total }} · Accuracy: {{ '%.1f' % attempt.accuracy }}%</p>
+    {% for ans in answers %}
+      <div class="card mb-3">
+        <div class="card-header d-flex justify-content-between">
+          <span>{{ ans.question.stem }}</span>
+          <span class="badge {{ 'bg-success' if ans.is_correct else 'bg-danger' }}">{{ 'Correct' if ans.is_correct else 'Wrong' }}</span>
+        </div>
+        <div class="card-body">
+          <p><strong>Your answer:</strong> {{ ans.user_option or '—' }}</p>
+          <p><strong>Correct answer:</strong> {{ ans.question.correct_option }}</p>
+          <p class="mb-0"><strong>Explanation:</strong> {{ ans.question.explanation or 'N/A' }}</p>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

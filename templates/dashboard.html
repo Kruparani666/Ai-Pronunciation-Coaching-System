@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+{% block title %}Dashboard · AI Pronunciation Coach{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container">
+    <div class="text-center mb-4">
+      <p class="text-uppercase small text-muted">Analytics</p>
+      <h2 class="fw-semibold">Track your pronunciation mastery</h2>
+      <p class="section-desc">Practice sessions, quiz performance, and AI recommendations in one unified view.</p>
+    </div>
+    <div class="stats-grid">
+      <div class="dashboard-card">
+        <p class="text-uppercase small text-muted mb-1">Practice sessions</p>
+        <h3>{{ stats.total_practices }}</h3>
+        <p class="text-muted small">Tracked drills</p>
+      </div>
+      <div class="dashboard-card">
+        <p class="text-uppercase small text-muted mb-1">Avg pronunciation score</p>
+        <h3>{{ stats.average_practice }}%</h3>
+        <p class="text-muted small">Latest AI evaluation</p>
+      </div>
+      <div class="dashboard-card">
+        <p class="text-uppercase small text-muted mb-1">Quiz performance</p>
+        <h3>{{ stats.average_quiz }}%</h3>
+        <p class="text-muted small">Instant feedback</p>
+      </div>
+      <div class="dashboard-card">
+        <p class="text-uppercase small text-muted mb-1">Improvement</p>
+        <h3>{{ stats.recent_quizzes }}</h3>
+        <p class="text-muted small">Interactive rounds</p>
+      </div>
+    </div>
+
+    <div class="row g-4 mt-3">
+      <div class="col-lg-7">
+        <div class="dashboard-card">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <div>
+              <h5 class="mb-0">Pronunciation progress</h5>
+              <p class="text-muted small mb-0">Last 5 practice sessions</p>
+            </div>
+            <span class="badge bg-light text-dark">Live</span>
+          </div>
+          <div class="chart-card">
+            <canvas id="practiceChart" height="220"></canvas>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-5">
+        <div class="dashboard-card">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <div>
+              <h5 class="mb-0">Quiz streak</h5>
+              <p class="text-muted small mb-0">Latest accuracy</p>
+            </div>
+            <i class="fa-solid fa-chart-column fs-3 text-primary"></i>
+          </div>
+          <div class="chart-card">
+            <canvas id="quizChart" height="220"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row mt-5 g-4">
+      <div class="col-lg-5">
+        <div class="dashboard-card">
+          <h5 class="mb-3">Recent highlights</h5>
+          <ul class="list-group list-group-flush">
+            {% for activity in activities %}
+            <li class="list-group-item border-0 px-0 py-3">
+              <div class="d-flex justify-content-between align-items-start">
+                <div>
+                  <p class="mb-1 fw-semibold">{{ activity.type }}</p>
+                  <p class="text-muted small mb-0">{{ activity.title }}</p>
+                </div>
+                <div class="text-end">
+                  <span class="badge bg-primary">{{ activity.score }}%</span>
+                  <p class="text-muted small mb-0">{{ activity.date }}</p>
+                </div>
+              </div>
+            </li>
+            {% else %}
+            <li class="list-group-item text-muted">Complete your first practice to see highlights here.</li>
+            {% endfor %}
+          </ul>
+        </div>
+      </div>
+      <div class="col-lg-7">
+        <div class="dashboard-card">
+          <h5 class="mb-3">Improvement plan</h5>
+          <p class="text-muted">
+            Focus on the highlighted phonemes, schedule two practice sessions per week, and track your progress with the charts above.
+          </p>
+          <ul class="text-muted">
+            <li>✅ Stabilize the /s/ vs /sh/ contrast.</li>
+            <li>✅ Practice with the AI coach to maintain rhythm.</li>
+            <li>⭐ Follow the quiz prompts for the next review.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  window.practiceChartData = {{ practice_chart | safe }};
+  window.quizChartData = {{ quiz_chart | safe }};
+</script>
+{% endblock %}

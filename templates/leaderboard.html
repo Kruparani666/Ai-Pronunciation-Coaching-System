@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Leaderboard · AI Pronunciation Coach{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container">
+    <h3 class="mb-3">Top Performers</h3>
+    <table class="table table-striped">
+      <thead><tr><th>#</th><th>User</th><th>Best Score</th><th>Best Accuracy</th><th>Fastest Time (s)</th></tr></thead>
+      <tbody>
+        {% for u in users %}
+        <tr>
+          <td>{{ loop.index }}</td>
+          <td>{{ u.name }}</td>
+          <td>{{ u.best_score or '-' }}</td>
+          <td>{{ '%.1f' % u.best_accuracy if u.best_accuracy else '-' }}</td>
+          <td>{{ u.fastest or '-' }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="5" class="text-center text-muted">No leaderboard data yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

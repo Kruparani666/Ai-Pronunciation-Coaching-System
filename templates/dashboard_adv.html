@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Analytics · AI Pronunciation Coach{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container">
+    <h3 class="mb-3">Performance Analytics</h3>
+    <p>Total quizzes: {{ total }} · Avg score: {{ avg_score|round(1) }} · Avg accuracy: {{ avg_acc|round(1) }}%</p>
+    <p>Prediction: Your expected score in the next quiz: {{ prediction|round(1) }}%</p>
+
+    <div class="row g-3">
+      <div class="col-md-6">
+        <div class="card p-3">
+          <h6>Weak topics</h6>
+          <ul class="mb-0">
+            {% for t in weak %}
+            <li>{{ t.topic }} — {{ '%.1f' % (100 * t.correct / t.attempts if t.attempts else 0) }}%</li>
+            {% else %}
+            <li>No data yet.</li>
+            {% endfor %}
+          </ul>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="card p-3">
+          <h6>Strong topics</h6>
+          <ul class="mb-0">
+            {% for t in strong %}
+            <li>{{ t.topic }} — {{ '%.1f' % (100 * t.correct / t.attempts if t.attempts else 0) }}%</li>
+            {% else %}
+            <li>No data yet.</li>
+            {% endfor %}
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="card mt-4 p-3">
+      <h6 class="mb-2">Weekly performance</h6>
+      <canvas id="weeklyChart"></canvas>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+  const labels = [{% for a in weekly %}'{{ a.finished_at.date() if a.finished_at else "" }}',{% endfor %}];
+  const data = [{% for a in weekly %}{{ a.accuracy or 0 }},{% endfor %}];
+  new Chart(document.getElementById('weeklyChart'), {
+    type:'line',
+    data:{ labels, datasets:[{ label:'Accuracy %', data, borderColor:'#4cc9f0', fill:false }]},
+    options:{ tension:0.2 }
+  });
+</script>
+{% endblock %}
